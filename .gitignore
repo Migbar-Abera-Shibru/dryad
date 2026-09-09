@@ -1,0 +1,199 @@
+# .gitignore
+# DRYAD Project - World Bank Small AI Hackathon
+
+# ============================
+# Python
+# ============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+*.tar.gz
+MANIFEST
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+*.log
+
+# ============================
+# Virtual Environment
+# ============================
+venv/
+env/
+ENV/
+.env
+.venv
+virtualenv/
+.virtualenv/
+envs/
+*.venv
+pyvenv.cfg
+
+# ============================
+# IDE / Editor
+# ============================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.ropeproject/
+.project
+.pydevproject
+.settings/
+*.iml
+*.ipr
+*.iws
+.idea/
+.classpath
+.factorypath
+.project
+.settings/
+
+# ============================
+# Jupyter Notebooks
+# ============================
+.ipynb_checkpoints/
+*.ipynb
+*.pynb
+*/.ipynb_checkpoints/
+
+# ============================
+# Data Files (Large)
+# ============================
+# Raw ESPS data (do not commit - sensitive/public access controlled)
+data/raw/*.dta
+data/raw/*.csv
+data/raw/*.xlsx
+data/raw/*.xls
+data/raw/*.zip
+data/raw/*.tar.gz
+data/raw/*.7z
+
+# Processed data (may be large)
+data/processed/*.parquet
+data/processed/*.csv
+data/processed/*.dta
+
+# Model files (large)
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+*.pb
+*.onnx
+*.pt
+*.pth
+*.bin
+*.model
+*.weights
+
+# ============================
+# Environment / Secrets
+# ============================
+.env
+.env.local
+.env.*.local
+*.env
+config.local.yaml
+config.local.yml
+secrets.yaml
+secrets.yml
+credentials.json
+twilio_credentials.json
+
+# ============================
+# Docker
+# ============================
+docker-compose.override.yml
+.dockerignore
+
+# ============================
+# OS / System
+# ============================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+*.tmp
+temp/
+tmp/
+*.temp
+
+# ============================
+# Logs
+# ============================
+logs/
+*.log
+log/
+debug.log
+error.log
+access.log
+*.log.*
+
+# ============================
+# Testing
+# ============================
+.pytest_cache/
+.tox/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.testrepository/
+*.test
+
+# ============================
+# Documentation
+# ============================
+docs/_build/
+docs/api/
+site/
+*.pdf
+*.docx
+
+# ============================
+# Miscellaneous
+# ============================
+*.bak
+*.backup
+*.orig
+*.rej
+*.patch
+*.diff
+*.old
+*.new
+*.swp
+*.swo
+*~
+.DS_Store
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+package-lock.json
+*.db
+*.sqlite
+*.sqlite3
