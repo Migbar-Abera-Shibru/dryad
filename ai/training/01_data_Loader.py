@@ -12,13 +12,13 @@ import numpy as np
 import pandas as pd
 
 
-warnings.filterwarning('ignore', category=FutureWarning)
+warnings.filterwarnings('ignore', category=FutureWarning)
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-RAW_PATH = Path("data\raw\TAMASA_ET_CC_2016F.xlsx")
-PROCESSED_PATH = Path("data\processed")
+RAW_PATH = Path("data/raw/TAMASA_ET_CC_2016F.xlsx")
+PROCESSED_PATH = Path("data/processed")
 PROCESSED_PATH.mkdir(parents=True, exist_ok=True)
 
 def load_raw():
@@ -27,7 +27,7 @@ def load_raw():
 
     if not file_path.exists():
         logger.error(f"file not found: {file_path}")
-        logger.info("Expected layout: data\raw\TAMASA_ET_CC_2016F.xlsx")
+        logger.info("Expected layout: data/raw/TAMASA_ET_CC_2016F.xlsx")
         return None
 
     df = pd.read_excel(file_path, sheet_name="Revised_Data")
