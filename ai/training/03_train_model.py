@@ -4,13 +4,14 @@ Trained on TAMASA Ethiopia APS 2016 (333 households, 3 zones)
 """
 
 import logging
+import joblib
 import lightgbm as lgb
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import KFold, cross_val_score, train_test_split
 from sklearn.preprocessing import StandardScaler
 
 
@@ -152,3 +153,51 @@ def train_model(X,y):
 
     return model, scaler, X_train, X_test, y_train, y_test, importance
 
+def cross_validate(X,y):
+    """ 5 fold cross validation"""
+    logger.info("\nRunning 5 fold cross validation ")
+
+    model = lgb.LGBMRegressor(
+        n_estimators=300,
+        learning_rate=0.05,
+        max_depth=5,
+        num_leaves=15,
+        min_child_samples=10,
+        random_state=42,
+        verbosity=-1
+    )
+
+    scores = cross_val_score(
+        model, X, y,
+        cv=KFold(n_splits=5, shuffle=True, random_state=42),
+        scoring='r2'
+    )
+
+
+def main():
+    logger.info("="*60)
+    logger.info("DRYAD - Part 1 training: Baseline Yield Prediction")
+    logger.info("="*60)
+
+    df = load_data()
+    X, y, feature_cols = engineer_features(df)
+
+    # cross validation
+    cv_scores = cross_validate(X, y)
+
+    # train final model
+    model, scaler, X_train, X_test, y_train, y_test, importance = train_model(X, y)
+
+    # save atifacts
+    joblib.dump(model, MODEL_PATH / "yield_model.pkl")
+    joblib.dump(scaler, MODEL_PATH / "yield_scaler.pkl")
+    pd.Series(feature_cols).to_csv(MODEL_PATH / "yield_feature.csv", index=False, header=False)
+
+    logger.info(f"\n✅ Model saved: {MODEL_PATH / 'yield_model.pkl'}")
+    logger.info(f"✅ Scaler saved: {MODEL_PATH / 'yield_scaler.pkl'}")
+    logger.info(f"✅ Features saved: {MODEL_PATH / 'yield_features.csv'}")
+
+if __name__ == "__main__":
+    main()
+
+    
