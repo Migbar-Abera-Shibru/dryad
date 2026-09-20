@@ -4,9 +4,12 @@ Trained on TAMASA Ethiopia APS 2016 (333 households, 3 zones)
 """
 
 import logging
+import lightgbm as lgb
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
@@ -96,3 +99,56 @@ def train_model(X,y):
     scaler = StandardScaler()
     X_train_scaled = scaler.fit_transform(X_train)
     X_test_scaled = scaler.transform(X_test)
+
+    # lightGBM regressor
+    model = lgb.LGBMRegressor(
+        n_estimators=300,
+        learning_rate=0.05,
+        max_depth=5,
+        num_leaves=15,
+        min_child_samples=10,
+        subsample=0.8,
+        colsample_bytree=0.8,
+        random_state=42,
+        verbosity=-1
+    )
+
+    # train with early stopping
+    model.fit(
+        X_train_scaled, y_train,
+        eval_set=[(X_test_scaled, y_test)],
+        eval_metric='mae',
+        callbacks=[lgb.early_stopping(30), lgb.log_evaluation(0)]
+    )
+
+    # evaluate
+    y_pred = model.predict(X_test_scaled)
+
+    mae = mean_absolute_error(y_test, y_pred)
+    rmse = np.sqrt(mean_squared_error(y_test,y_pred))
+    r2 = r2_score(y_test, y_pred)
+    mape = np.mean(np.abs((y_test - y_pred) / y_test)) * 100
+
+    print("\n" + "="*60)
+    print("MODEL EVALUATION — Baseline Yield Prediction")
+    print("="*60)
+    print(f"MAE:  {mae:,.2f} kg/ha")
+    print(f"RMSE: {rmse:,.2f} kg/ha")
+    print(f"R²:   {r2:.4f}")
+    print(f"MAPE: {mape:.2f}%")
+    print(f"Mean actual yield: {y_test.mean():,.2f} kg/ha")
+    print(f"Mean predicted:    {y_pred.mean():,.2f} kg/ha")
+
+    # feature importance
+    importance = pd.DataFrame({
+        'feature' : X.columns,
+        'importance' : model.feature_importances_
+    }).sort_values('importance', ascending=False)
+
+    print("\n" + "="*60)
+    print("FEATURE IMPORTANCE")
+    print("="*60)
+    print(importance.to_string(index=False))
+
+    return model, scaler, X_train, X_test, y_train, y_test, importance
+
