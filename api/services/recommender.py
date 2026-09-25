@@ -35,7 +35,7 @@ class Recommender:
 
         self.model = joblib.load(model_path)
         self.scaler = joblib.load(scaler_path)
-        self.feature_names = pd.read_csv(self.feature_path, header=None[0].tolist())
+        self.feature_names = pd.read_csv(feature_path, header=None)[0].tolist()
 
         logger.info(f"Loaded model with {len(self.feature_names)} features")
 
@@ -130,13 +130,13 @@ class Recommender:
             disclaimer=disclaimer
         )
 
-    # singleton instance
-    _recommender = None
+# singleton instance
+_recommender = None
 
-    def get_recommender() -> Recommender:
-        global _recommender
-        if _recommender is None:
-            _recommender = Recommender()
-        return _recommender
+def get_recommender() -> Recommender:
+    global _recommender
+    if _recommender is None:
+        _recommender = Recommender()
+    return _recommender
 
 
