@@ -12,7 +12,7 @@ ZONE_LER = {
 
 # recommmended intercrop pairing by zone
 ZONE_CORP_PAIRING = {
-    'Jimma': 'maize + lima bean (or haircot bean)',
+    'Jimma': 'maize + lima bean (or haricot bean)',
     'West Shoa': 'maize + haircot bean (or common bean)',
     'East Wollega': 'maize + haircot bean',
 }
@@ -32,9 +32,9 @@ ZONE_CONFIDENCE = {
 }
 
 DESCLAIMER = (
-    "This is an estimate based on agronomic data from 333 Ethiopian households"
-    "and published intercropping research. Actual yields vary with weather, soil"
-    " pest pressure, and management. Use this as a decision aid not a guarantee."
+    "This is an estimate based on agronomic data from 333 Ethiopian households "
+    "and published intercropping research. Actual yields vary with weather, soil, "
+    "pest pressure, and management. Use this as a decision aid, not a guarantee."
 )
 
 DISCLAIMER_AM = (
